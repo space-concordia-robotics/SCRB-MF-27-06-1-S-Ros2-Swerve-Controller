@@ -4,6 +4,12 @@
 #include <ranges>
 #include <hardware_interface/types/hardware_interface_type_values.hpp>
 
+#include <geometry_msgs/msg/transform_stamped.hpp>
+#include <nav_msgs/msg/odometry.hpp>
+#include <tf2/msgs/msg/tf_message.hpp>
+#include "tf2/LinearMath/Quaternion.h"
+#include "tf2_ros/transform_broadcaster.h"
+
 namespace swerve_controller {
     SwerveController::SwerveController() = default;
 
@@ -128,6 +134,51 @@ namespace swerve_controller {
         }
 
         return ControllerInterface::on_configure(previous_state);
+    }
+
+    // this is to publish odometry data
+
+    odom_publisher = OdomPublisher();
+
+    void OdomPublisher::timer_callback(){
+        auto message = nav_msgs::msg::Odometry();
+        message.header.stamp = this->get_clock()->now();
+        auto dt = 
+
+        double dx = 
+
+        message.header.frame_id = "odom";
+        message.child_frame_id = "base_link";
+
+        message.pose.position.x = 0.0;
+        message.pose.position.y = 0.0;
+        message.pose.position.z = 0.0;
+        message.pose.orientation.x = 0.0;
+        message.pose.orientation.y = 0.0;
+        message.pose.orientation.z = 0.0;
+        message.pose.orientation.w = 1.0;
+
+        // These are the linear velocities
+
+        message.twist.twist.linear_x = 1.0;
+        message.twist.twist.angular_z = 0.0;
+
+        geometry_msgs::msg::TransformStamped tf;
+
+        tf2::Quaternion q;
+        q.setRPY(0, 0, 0);
+
+        tf.header.stamp = message.header.stamp;
+        tf.header.frame_id = message.header.frame_id;
+        tf.child_frame_id = message.child_frame_id;
+        tf.transform.translation.x = message.pose.position.x;
+        tf.transform.translation.y = message.pose.position.y;
+        tf.transform.translation.z = message.pose.position.z;
+        tf.transform.rotation = message.pose.orientation;
+
+
+        odom_publisher_->publish(message);
+        tf_broadcaster_->sendTransform(tf);
     }
 
 
