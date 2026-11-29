@@ -147,7 +147,7 @@
             <state_interface name="velocity"/>
         </joint>
     </xacro:macro>
-
+<!-- 
     <ros2_control name="SwerveDrive" type="system">
         <hardware>
             <plugin>gz_ros2_control/GazeboSimSystem</plugin>
@@ -162,11 +162,22 @@
         <xacro:wheel_ros2_control_joint prefix="front_right"/>
         <xacro:wheel_ros2_control_joint prefix="rear_left"/>
         <xacro:wheel_ros2_control_joint prefix="rear_right"/>
+    </ros2_control> -->
+
+    <ros2_control name="DiffDrive" type="system">
+        <hardware>
+            <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+        </hardware>
+
+        <xacro:wheel_ros2_control_joint prefix="front_left"/>
+        <xacro:wheel_ros2_control_joint prefix="front_right"/>
+        <xacro:wheel_ros2_control_joint prefix="rear_left"/>
+        <xacro:wheel_ros2_control_joint prefix="rear_right"/>
     </ros2_control>
 
     <gazebo>
         <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
-            <parameters>$(find swerve_simulation)/config/controllers.yaml</parameters>
+            <parameters>$(find swerve_simulation)/config/diff_drive_parameters.yaml</parameters>
         </plugin>
     </gazebo>
 </robot>

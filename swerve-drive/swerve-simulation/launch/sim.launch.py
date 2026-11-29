@@ -19,14 +19,14 @@ def generate_launch_description():
 
     gz_spawn_ceres = sl.spawn_gz_model(name="swervebot", spawn_args=sl.gazebo_axes_args())
 
-    controllers = sl.params(package="swerve_simulation", file="controllers.yaml")
+    controllers = sl.params(package="swerve_simulation", file="diff_drive_parameters.yaml")
 
     # steering & wheel spawners are temporary
-    swerve_spawner = sl.node(
+    diff_drive_spawner = sl.node(
         "controller_manager",
         "spawner",
-        exec_name="swerve_spawner",
-        arguments=["swerve_controller", "--param-file", controllers],
+        exec_name="diff_drive_spawner",
+        arguments=["diff_drive_base_controller", "--param-file", controllers],
         add=False,
     )
 
@@ -48,7 +48,7 @@ def generate_launch_description():
     sl.add_event(
         OnProcessExit(
             target_action=joint_state_broadcaster_spawner,
-            on_exit=[swerve_spawner],
+            on_exit=[diff_drive_spawner],
         ),
     )
 

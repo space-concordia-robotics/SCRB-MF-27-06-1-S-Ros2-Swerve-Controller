@@ -1,4 +1,5 @@
 #include "swerve_controller/swerve_drive.hpp"
+#include "swerve_controller/odom_publisher.hpp"
 
 #include <expected>
 #include <ranges>
@@ -6,7 +7,7 @@
 
 #include <geometry_msgs/msg/transform_stamped.hpp>
 #include <nav_msgs/msg/odometry.hpp>
-#include <tf2/msgs/msg/tf_message.hpp>
+#include <tf2_geometry_msgs/tf2_geometry_msgs.hpp>
 #include "tf2/LinearMath/Quaternion.h"
 #include "tf2_ros/transform_broadcaster.h"
 
@@ -138,48 +139,47 @@ namespace swerve_controller {
 
     // this is to publish odometry data
 
-    odom_publisher = OdomPublisher();
+    // void OdomPublisher::timer_callback(){
+    //     odom_publisher = OdomPublisher();
+    //     auto message = nav_msgs::msg::Odometry();
+    //     message.header.stamp = this->get_clock()->now();
+    //     auto dt = 
 
-    void OdomPublisher::timer_callback(){
-        auto message = nav_msgs::msg::Odometry();
-        message.header.stamp = this->get_clock()->now();
-        auto dt = 
+    //     double dx = 
 
-        double dx = 
+    //     message.header.frame_id = "odom";
+    //     message.child_frame_id = "base_link";
 
-        message.header.frame_id = "odom";
-        message.child_frame_id = "base_link";
+    //     message.pose.position.x = 0.0;
+    //     message.pose.position.y = 0.0;
+    //     message.pose.position.z = 0.0;
+    //     message.pose.orientation.x = 0.0;
+    //     message.pose.orientation.y = 0.0;
+    //     message.pose.orientation.z = 0.0;
+    //     message.pose.orientation.w = 1.0;
 
-        message.pose.position.x = 0.0;
-        message.pose.position.y = 0.0;
-        message.pose.position.z = 0.0;
-        message.pose.orientation.x = 0.0;
-        message.pose.orientation.y = 0.0;
-        message.pose.orientation.z = 0.0;
-        message.pose.orientation.w = 1.0;
+    //     // These are the linear velocities
 
-        // These are the linear velocities
+    //     message.twist.twist.linear = 1.0;
+    //     message.twist.twist.angular = 0.0;
 
-        message.twist.twist.linear_x = 1.0;
-        message.twist.twist.angular_z = 0.0;
+    //     geometry_msgs::msg::TransformStamped tf;
 
-        geometry_msgs::msg::TransformStamped tf;
+    //     tf2::Quaternion q;
+    //     q.setRPY(0, 0, 0);
 
-        tf2::Quaternion q;
-        q.setRPY(0, 0, 0);
-
-        tf.header.stamp = message.header.stamp;
-        tf.header.frame_id = message.header.frame_id;
-        tf.child_frame_id = message.child_frame_id;
-        tf.transform.translation.x = message.pose.position.x;
-        tf.transform.translation.y = message.pose.position.y;
-        tf.transform.translation.z = message.pose.position.z;
-        tf.transform.rotation = message.pose.orientation;
+    //     tf.header.stamp = message.header.stFamp;
+    //     tf.header.frame_id = message.header.frame_id;
+    //     tf.child_frame_id = message.child_frame_id;
+    //     tf.transform.translation.x = message.pose.position.x;
+    //     tf.transform.translation.y = message.pose.position.y;
+    //     tf.transform.translation.z = message.pose.position.z;
+    //     tf.transform.rotation = message.pose.orientation;
 
 
-        odom_publisher_->publish(message);
-        tf_broadcaster_->sendTransform(tf);
-    }
+    //     odom_publisher_->publish(message);
+    //     tf_broadcaster_->sendTransform(tf);
+    // }
 
 
     controller_interface::CallbackReturn SwerveController::on_activate(const rclcpp_lifecycle::State& previous_state) {
