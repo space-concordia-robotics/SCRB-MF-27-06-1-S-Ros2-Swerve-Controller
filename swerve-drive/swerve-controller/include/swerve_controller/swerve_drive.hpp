@@ -42,11 +42,18 @@ namespace swerve_controller {
         // TODO 2026-10-07 (Will Free): can I avoid the pointer here?
         std::unique_ptr<SwerveKinematics> kinematics = nullptr;
 
-        rclcpp::Duration cmd_vel_timeout = rclcpp::Duration::from_seconds(0.5);
+        rclcpp::Duration cmd_vel_timeout = rclcpp::Duration::from_seconds(0.6);
 
         double wheelbase = 1.0;
         double track_width = 1.0;
         double wheel_radius = 0.1;
+
+        double steering_max_velocity = 0.9425;
+        double steering_min_angle = SwerveKinematics::DEFAULT_MIN_STEERING_ANGLE;
+        double steering_max_angle = SwerveKinematics::DEFAULT_MAX_STEERING_ANGLE;
+
+        Eigen::Vector4d commanded_steering_angles = Eigen::Vector4d::Zero();
+        bool steering_commands_initialized = false;
 
         bool subscription_active = false;
 
@@ -72,7 +79,9 @@ namespace swerve_controller {
         // I want to use an std::array<SwerveModuleHandle, 4> here, but can't because it requires all the structs be initialized in the constructor
         std::vector<SwerveModuleHandle> modules;
 
-        std::array<std::tuple<Eigen::Vector2d, double>, 2> previous_two_commands;
+        std::array<std::tuple<Eigen::Vector2d, double>, 2> previous_two_commands = {
+            {{Eigen::Vector2d::Zero(), 0.0}, {Eigen::Vector2d::Zero(), 0.0}}
+        };
 
         control_toolbox::RateLimiter<double> limiter_linear_x;
         control_toolbox::RateLimiter<double> limiter_linear_y;
