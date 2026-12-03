@@ -48,3 +48,10 @@ graph TD;
 
 ### Custom controllers to implement:
 - Double Ackermann Steering Controller
+
+
+## command to publish to the controller to test 
+
+ros2 topic pub -r 10 /diff_drive_base_controller/cmd_vel \
+  geometry_msgs/msg/TwistStamped \
+  "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.5}, angular: {z: 0.2}}}"
