@@ -54,4 +54,4 @@ graph TD;
 
 ros2 topic pub -r 10 /diff_drive_base_controller/cmd_vel \
   geometry_msgs/msg/TwistStamped \
-  "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.5}, angular: {z: 0.2}}}"
+  "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.0}, angular: {z: 0.2}}}"

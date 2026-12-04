@@ -11,7 +11,7 @@ def generate_launch_description():
         "control": sl.control_arg,
     }
 
-    sl.robot_state_publisher(package="swerve_simulation", file="swervebot.urdf", xacro_args=mappings, strip_comments=True)
+    sl.robot_state_publisher(package="swerve_simulation", file="robot.urdf.xacro", xacro_args=mappings, strip_comments=True)
 
     sl.gz_launch(package="swerve_simulation", file="flat.world")
 

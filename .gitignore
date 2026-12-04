@@ -10,3 +10,7 @@ log/
 __pycache__/
 *.py[cod]
 *.egg-info/
+
+
+swerve-drive/swerve-simulation/urdf/mesh
+

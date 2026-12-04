@@ -10,17 +10,11 @@ controller_manager:
 
 diff_drive_base_controller:
   ros__parameters:
-    left_wheel_names: ["front_left_wheel", "rear_left_wheel"]
-    right_wheel_names: ["front_right_wheel", "rear_right_wheel"]
-    wheel_separation: 0.5
-    wheel_radius: 0.1
+    left_wheel_names: ["front_left_wheel_joint", "back_left_wheel_joint"]
+    right_wheel_names: ["front_right_wheel_joint", "back_right_wheel_joint"]
+    wheel_separation: 1.02976
+    wheel_radius: 0.155161888768
     cmd_vel_timeout: 0.5
-    enable_odom_tf: true
-    publish_rate: 50.0
-
-    wheel_separation: 0.35
-    wheel_radius: 0.11
-
     wheel_separation_multiplier: 1.0
     left_wheel_radius_multiplier: 1.0
     right_wheel_radius_multiplier: 1.0
@@ -28,7 +22,6 @@ diff_drive_base_controller:
     publish_rate: 50.0
     odom_frame_id: "odom"
     odom_base_frame_id: "base_link"
-    subscribe_odom_tf: true
 
     pose_covariance_diagonal: [0.0001, 0.001, 0.001, 0.0001, 0.0001, 0.0001]      # uncertainty of odometry pose 
     twist_covariance_diagonal: [0.0001, 0.001, 0.001, 0.0001, 0.0001, 0.0001]     # uncertainty of odometry twist
@@ -48,7 +41,6 @@ diff_drive_base_controller:
         min_velocity: -1.0         # m/s
         max_acceleration: 1.0      # m/s^2
         min_acceleration: -1.0     # m/s^2
-        max_deceleration: 0.0      # m/ss^2
         min_deceleration: -1.0     # m/s^2
 
 
@@ -62,8 +54,6 @@ diff_drive_base_controller:
         max_acceleration: 2.0      # rad/s^2
         min_acceleration: -2.0     # rad/s^2
   
-
-
 
 
 
