@@ -4,6 +4,8 @@
        name="swervebot"
        xmlns="https://www.ros.org"
        xsi:schemaLocation="https://www.ros.org ../../../../urdf.xsd https://ros.org/wiki/xacro ../../../../xacro.xsd">
+    <xacro:arg name="controllers_file" default="$(find drive_simulation)/config/swerve_controller.yaml"/>
+
     <xacro:property name="wheelbase" value="1.6"/>
     <xacro:property name="track_width" value="1.2"/>
 
@@ -166,7 +168,7 @@
 
     <gazebo>
         <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
-            <parameters>$(find swerve_simulation)/config/controllers.yaml</parameters>
+            <parameters>$(arg controllers_file)</parameters>
         </plugin>
     </gazebo>
 </robot>
