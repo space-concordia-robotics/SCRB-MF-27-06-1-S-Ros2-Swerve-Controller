@@ -80,7 +80,7 @@
             <child link="${prefix}_steering_link"/>
             <origin xyz="${x} ${y} ${-chassis_height/2}"/>
             <axis xyz="0 0 1"/>
-            <limit lower="${-pi}" upper="${pi}" effort="100" velocity="10"/>
+            <limit lower="-1.57" upper="1.57" effort="100" velocity="0.9425"/>
             <dynamics damping="1.0" friction="0.1"/>
         </joint>
 
@@ -129,11 +129,10 @@
     <xacro:wheel_module prefix="rear_right" x="${-wheelbase/2}" y="${-track_width/2}"/>
 
     <xacro:macro name="steering_ros2_control_joint" params="prefix">
-        <joint name="${prefix}_steering_joint" type="continuous">
+        <joint name="${prefix}_steering_joint" type="revolute">
             <command_interface name="position">
-                <!-- for now, we have no limits -->
-                <!-- <param name="min">${-pi}</param> -->
-                <!-- <param name="max">${pi}</param> -->
+                <param name="min">-1.57</param>
+                <param name="max">1.57</param>
             </command_interface>
             <state_interface name="position"/>
             <state_interface name="velocity"/>
