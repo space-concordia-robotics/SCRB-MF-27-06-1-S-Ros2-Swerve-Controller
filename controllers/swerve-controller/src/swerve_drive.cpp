@@ -1,5 +1,7 @@
 #include "swerve_controller/swerve_drive.hpp"
 
+#include <algorithm>
+#include <cmath>
 #include <expected>
 #include <ranges>
 #include <hardware_interface/types/hardware_interface_type_values.hpp>
@@ -71,6 +73,19 @@ namespace swerve_controller {
 
         cmd_vel_timeout = rclcpp::Duration::from_seconds(params.cmd_vel_timeout);
 
+        steering_max_velocity = params.steering.max_velocity;
+        steering_min_angle = params.steering.min_angle;
+        steering_max_angle = params.steering.max_angle;
+
+        if (!std::isnan(steering_min_angle) && !std::isnan(steering_max_angle) &&
+            steering_min_angle > steering_max_angle) {
+            logger->error(
+                "Invalid steering angle limits: min_angle ({}) > max_angle ({})",
+                steering_min_angle, steering_max_angle
+            );
+            return controller_interface::CallbackReturn::ERROR;
+        }
+
         const double x_front = wheelbase / 2.0;
         const double x_rear = -wheelbase / 2.0;
 
@@ -84,7 +99,7 @@ namespace swerve_controller {
             {x_rear, y_right},
         });
 
-        kinematics = std::make_unique<SwerveKinematics>(wheel_positions);
+        kinematics = std::make_unique<SwerveKinematics>(wheel_positions, steering_min_angle, steering_max_angle);
 
         cmd_vel_subscription = get_node()->create_subscription<TwistStamped>(
             "~/cmd_vel", rclcpp::SystemDefaultsQoS(),
@@ -238,6 +253,10 @@ namespace swerve_controller {
         modules.push_back(rear_left_module.value());
         modules.push_back(rear_right_module.value());
 
+        previous_two_commands = {{{Eigen::Vector2d::Zero(), 0.0}, {Eigen::Vector2d::Zero(), 0.0}}};
+        commanded_steering_angles = Eigen::Vector4d::Zero();
+        steering_commands_initialized = false;
+
         subscription_active = true;
 
         logger->info("Subscriber and publisher are now active");
@@ -251,6 +270,8 @@ namespace swerve_controller {
         modules.clear();
         velocity_message.reset();
         previous_two_commands = {{{Eigen::Vector2d::Zero(), 0.0}, {Eigen::Vector2d::Zero(), 0.0}}};
+        commanded_steering_angles = Eigen::Vector4d::Zero();
+        steering_commands_initialized = false;
         return ControllerInterface::on_deactivate(previous_state);
     }
 
@@ -266,6 +287,20 @@ namespace swerve_controller {
 
         if (param_listener->try_update_params(params)) {
             cmd_vel_timeout = rclcpp::Duration::from_seconds(params.cmd_vel_timeout);
+            steering_max_velocity = params.steering.max_velocity;
+
+            if (std::isnan(params.steering.min_angle) || std::isnan(params.steering.max_angle) ||
+                params.steering.min_angle <= params.steering.max_angle) {
+                steering_min_angle = params.steering.min_angle;
+                steering_max_angle = params.steering.max_angle;
+                kinematics->set_steering_limits(steering_min_angle, steering_max_angle);
+            } else {
+                logger->error(
+                    "Ignoring invalid steering angle limits update: min_angle ({}) > max_angle ({})",
+                    params.steering.min_angle, params.steering.max_angle
+                );
+            }
+
             try {
                 configure_limiters();
             } catch (const std::invalid_argument& e) {
@@ -324,17 +359,42 @@ namespace swerve_controller {
             module_angles[i] = position_feedback;
         }
 
-        const auto states = kinematics->inverse(linear_command, angular_command, module_angles);
+        const bool has_steering_limits = !std::isnan(steering_min_angle) && !std::isnan(steering_max_angle);
+
+        if (!steering_commands_initialized) {
+            for (Eigen::Index i = 0; i < 4; ++i) {
+                commanded_steering_angles[i] = has_steering_limits
+                    ? std::clamp(module_angles[i], steering_min_angle, steering_max_angle)
+                    : module_angles[i];
+            }
+            steering_commands_initialized = true;
+        }
+
+        const auto states = kinematics->inverse(linear_command, angular_command, commanded_steering_angles);
 
         assert(states.size() == modules.size());
 
         auto success = true;
+        const double dt = period.seconds();
 
-        // pretty sure the compiler will optimize away std::views::zip, but not 100% sure
-        // though from looking at godbolt a bit, it seems that it does.
-        // - Will Free
-        for (const auto& [module, state] : std::views::zip(modules, states)) {
-            success &= module.steering_position.get().set_value(state.angle);
+        for (std::size_t i = 0; i < modules.size(); ++i) {
+            const auto& module = modules[i];
+            const auto& state = states[i];
+            const auto idx = static_cast<Eigen::Index>(i);
+
+            const double target_angle = has_steering_limits
+                ? std::clamp(state.angle, steering_min_angle, steering_max_angle)
+                : state.angle;
+
+            commanded_steering_angles[idx] = SwerveKinematics::slew_rate_limit(
+                commanded_steering_angles[idx],
+                target_angle,
+                steering_max_velocity,
+                dt
+            );
+
+            success &= module.steering_position.get().set_value(commanded_steering_angles[idx]);
+            // Drive wheel velocity is intentionally not clamped to steering_max_velocity
             success &= module.wheel_velocity.get().set_value(state.speed / wheel_radius);
         }
 

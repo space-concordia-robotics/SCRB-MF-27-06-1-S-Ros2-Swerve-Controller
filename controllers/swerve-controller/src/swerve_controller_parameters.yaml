@@ -103,11 +103,33 @@ swerve_controller:
     default_value: true
     description: "Publish transformation between ``odom_frame_id`` and ``base_frame_id``."
 
-  # TODO 2026-10-14 (Will Free): use this
   cmd_vel_timeout:
     type: double
-    default_value: 0.2
+    default_value: 0.6
     description: "Timeout in seconds after which a command received on the ``cmd_vel`` topic is considered stale. A value of 0.0 disables the timeout."
+
+  steering:
+    max_velocity:
+      type: double
+      default_value: 0.9425
+      description: "Maximum angular velocity for steering joints in rad/s (default 0.9425 rad/s = 9 RPM). A value of 0.0 or NaN disables steering slew-rate limiting."
+      validation:
+        "control_filters::gt_eq_or_nan<>":
+          - 0.0
+    min_angle:
+      type: double
+      default_value: -1.57
+      description: "Minimum steering joint angle in radians. NaN disables lower/upper angle folding limits."
+      validation:
+        "control_filters::lt_eq_or_nan<>":
+          - 0.0
+    max_angle:
+      type: double
+      default_value: 1.57
+      description: "Maximum steering joint angle in radians. NaN disables lower/upper angle folding limits."
+      validation:
+        "control_filters::gt_eq_or_nan<>":
+          - 0.0
 
   # TODO 2026-10-07 (Will Free): use this
   publish_limited_velocity:
