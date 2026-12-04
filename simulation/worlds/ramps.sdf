@@ -1,0 +1,373 @@
+<?xml version="1.0" ?>
+<sdf version="1.9">
+  <world name="ramps_test_room">
+    <!-- Core Gazebo Sim Systems -->
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+
+    <!-- Physics & Scene (200 Hz, matching controller_manager update_rate) -->
+    <physics name="default_physics" type="ode">
+      <real_time_update_rate>200.0</real_time_update_rate>
+      <max_step_size>0.005</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+
+    <scene>
+      <ambient>0.6 0.6 0.6 1.0</ambient>
+      <background>0.75 0.8 0.85 1.0</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Overhead Light -->
+    <light type="directional" name="room_light">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 15 0 0 0</pose>
+      <diffuse>0.85 0.85 0.85 1</diffuse>
+      <specular>0.25 0.25 0.25 1</specular>
+      <direction>-0.3 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground Plane (1000m x 1000m, z = 0.0) -->
+    <model name="ground_plane">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1000 1000</size>
+            </plane>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>1.2</mu>
+                <mu2>1.2</mu2>
+              </ode>
+            </friction>
+          </surface>
+        </collision>
+        <visual name="visual">
+          <geometry>
+            <plane>
+              <normal>0 0 1</normal>
+              <size>1000 1000</size>
+            </plane>
+          </geometry>
+          <material>
+            <ambient>0.88 0.88 0.88 1</ambient>
+            <diffuse>0.88 0.88 0.88 1</diffuse>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!--
+      Layout:
+      - Open 14m-wide central spawn & maneuvering aisle around (0, 0) (y in [-7.0, +7.0]).
+      - North row (y = +8.5, rising toward +Y): 5, 10, 15, 20, 25 deg at x = -10, -5, 0, +5, +10.
+      - South row (y = -8.5, yaw = pi, rising toward -Y): 30, 35, 40, 45 deg at x = -7.5, -2.5, +2.5, +7.5.
+      - Each ramp: 2.5m wide, 3.0m horizontal run (top surface flush with z = 0 at entry y_local = -1.5,
+        reaching height h = 3.0 * tan(theta) at y_local = +1.5), rolled around +X by +theta (radians),
+        followed by a 2.5m x 2.5m flat top landing platform (y_local in [+1.5, +4.0]).
+    -->
+
+    <!-- 5 deg Ramp (North Row: x=-10, y=+8.5, h=0.2625m, roll=0.087266 rad) -->
+    <model name="ramp_05_deg">
+      <static>true</static>
+      <pose>-10.0 8.5 0 0 0 0</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0026 0.1013 0.087266 0 0</pose>
+          <geometry><box><size>2.5 3.0115 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0026 0.1013 0.087266 0 0</pose>
+          <geometry><box><size>2.5 3.0115 0.06</size></box></geometry>
+          <material><ambient>0.15 0.75 0.35 1</ambient><diffuse>0.15 0.75 0.35 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.1312 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.2625</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.1312 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.2625</size></box></geometry>
+          <material><ambient>0.10 0.50 0.22 1</ambient><diffuse>0.10 0.50 0.22 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_5">
+          <pose>0 -1.1018 0.0379 0.087266 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 10 deg Ramp (North Row: x=-5, y=+8.5, h=0.5290m, roll=0.174533 rad) -->
+    <model name="ramp_10_deg">
+      <static>true</static>
+      <pose>-5.0 8.5 0 0 0 0</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0052 0.2349 0.174533 0 0</pose>
+          <geometry><box><size>2.5 3.0463 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0052 0.2349 0.174533 0 0</pose>
+          <geometry><box><size>2.5 3.0463 0.06</size></box></geometry>
+          <material><ambient>0.15 0.55 0.90 1</ambient><diffuse>0.15 0.55 0.90 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.2645 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.5290</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.2645 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.5290</size></box></geometry>
+          <material><ambient>0.10 0.35 0.65 1</ambient><diffuse>0.10 0.35 0.65 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_10">
+          <pose>0 -1.1066 0.0724 0.174533 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 15 deg Ramp (North Row: x=0, y=+8.5, h=0.8038m, roll=0.261799 rad) -->
+    <model name="ramp_15_deg">
+      <static>true</static>
+      <pose>0.0 8.5 0 0 0 0</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0078 0.3729 0.261799 0 0</pose>
+          <geometry><box><size>2.5 3.1058 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0078 0.3729 0.261799 0 0</pose>
+          <geometry><box><size>2.5 3.1058 0.06</size></box></geometry>
+          <material><ambient>0.20 0.80 0.80 1</ambient><diffuse>0.20 0.80 0.80 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.4019 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.8038</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.4019 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 0.8038</size></box></geometry>
+          <material><ambient>0.12 0.55 0.55 1</ambient><diffuse>0.12 0.55 0.55 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_15">
+          <pose>0 -1.1144 0.1064 0.261799 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 20 deg Ramp (North Row: x=+5, y=+8.5, h=1.0919m, roll=0.349066 rad) -->
+    <model name="ramp_20_deg">
+      <static>true</static>
+      <pose>5.0 8.5 0 0 0 0</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0103 0.5178 0.349066 0 0</pose>
+          <geometry><box><size>2.5 3.1925 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0103 0.5178 0.349066 0 0</pose>
+          <geometry><box><size>2.5 3.1925 0.06</size></box></geometry>
+          <material><ambient>0.95 0.75 0.15 1</ambient><diffuse>0.95 0.75 0.15 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.5460 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.0919</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.5460 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.0919</size></box></geometry>
+          <material><ambient>0.65 0.50 0.10 1</ambient><diffuse>0.65 0.50 0.10 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_20">
+          <pose>0 -1.1251 0.1396 0.349066 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>0.1 0.1 0.1 1</ambient><diffuse>0.1 0.1 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 25 deg Ramp (North Row: x=+10, y=+8.5, h=1.3989m, roll=0.436332 rad) -->
+    <model name="ramp_25_deg">
+      <static>true</static>
+      <pose>10.0 8.5 0 0 0 0</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0127 0.6723 0.436332 0 0</pose>
+          <geometry><box><size>2.5 3.3101 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0127 0.6723 0.436332 0 0</pose>
+          <geometry><box><size>2.5 3.3101 0.06</size></box></geometry>
+          <material><ambient>0.95 0.50 0.15 1</ambient><diffuse>0.95 0.50 0.15 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.6995 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.3989</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.6995 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.3989</size></box></geometry>
+          <material><ambient>0.65 0.32 0.10 1</ambient><diffuse>0.65 0.32 0.10 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_25">
+          <pose>0 -1.1387 0.1718 0.436332 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 30 deg Ramp (South Row: x=-7.5, y=-8.5, yaw=pi, h=1.7321m, roll=0.523599 rad) -->
+    <model name="ramp_30_deg">
+      <static>true</static>
+      <pose>-7.5 -8.5 0 0 0 3.141593</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0150 0.8400 0.523599 0 0</pose>
+          <geometry><box><size>2.5 3.4641 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0150 0.8400 0.523599 0 0</pose>
+          <geometry><box><size>2.5 3.4641 0.06</size></box></geometry>
+          <material><ambient>0.90 0.25 0.20 1</ambient><diffuse>0.90 0.25 0.20 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 0.8660 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.7321</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 0.8660 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 1.7321</size></box></geometry>
+          <material><ambient>0.60 0.15 0.12 1</ambient><diffuse>0.60 0.15 0.12 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_30">
+          <pose>0 -1.1551 0.2026 0.523599 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 35 deg Ramp (South Row: x=-2.5, y=-8.5, yaw=pi, h=2.1006m, roll=0.610865 rad) -->
+    <model name="ramp_35_deg">
+      <static>true</static>
+      <pose>-2.5 -8.5 0 0 0 3.141593</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0172 1.0257 0.610865 0 0</pose>
+          <geometry><box><size>2.5 3.6623 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0172 1.0257 0.610865 0 0</pose>
+          <geometry><box><size>2.5 3.6623 0.06</size></box></geometry>
+          <material><ambient>0.65 0.25 0.85 1</ambient><diffuse>0.65 0.25 0.85 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 1.0503 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 2.1006</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 1.0503 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 2.1006</size></box></geometry>
+          <material><ambient>0.42 0.15 0.55 1</ambient><diffuse>0.42 0.15 0.55 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_35">
+          <pose>0 -1.1741 0.2319 0.610865 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 40 deg Ramp (South Row: x=+2.5, y=-8.5, yaw=pi, h=2.5173m, roll=0.698132 rad) -->
+    <model name="ramp_40_deg">
+      <static>true</static>
+      <pose>2.5 -8.5 0 0 0 3.141593</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0193 1.2357 0.698132 0 0</pose>
+          <geometry><box><size>2.5 3.9162 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0193 1.2357 0.698132 0 0</pose>
+          <geometry><box><size>2.5 3.9162 0.06</size></box></geometry>
+          <material><ambient>0.90 0.20 0.55 1</ambient><diffuse>0.90 0.20 0.55 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 1.2586 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 2.5173</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 1.2586 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 2.5173</size></box></geometry>
+          <material><ambient>0.60 0.12 0.35 1</ambient><diffuse>0.60 0.12 0.35 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_40">
+          <pose>0 -1.1955 0.2594 0.698132 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- 45 deg Ramp (South Row: x=+7.5, y=-8.5, yaw=pi, h=3.0000m, roll=0.785398 rad) -->
+    <model name="ramp_45_deg">
+      <static>true</static>
+      <pose>7.5 -8.5 0 0 0 3.141593</pose>
+      <link name="ramp_link">
+        <collision name="deck_col">
+          <pose>0 0.0212 1.4788 0.785398 0 0</pose>
+          <geometry><box><size>2.5 4.2426 0.06</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="deck_vis">
+          <pose>0 0.0212 1.4788 0.785398 0 0</pose>
+          <geometry><box><size>2.5 4.2426 0.06</size></box></geometry>
+          <material><ambient>0.35 0.35 0.45 1</ambient><diffuse>0.35 0.35 0.45 1</diffuse></material>
+        </visual>
+        <collision name="landing_col">
+          <pose>0 2.75 1.5000 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 3.0000</size></box></geometry>
+          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+        </collision>
+        <visual name="landing_vis">
+          <pose>0 2.75 1.5000 0 0 0</pose>
+          <geometry><box><size>2.5 2.5 3.0000</size></box></geometry>
+          <material><ambient>0.20 0.20 0.28 1</ambient><diffuse>0.20 0.20 0.28 1</diffuse></material>
+        </visual>
+        <visual name="angle_marker_45">
+          <pose>0 -1.2193 0.2850 0.785398 0 0</pose>
+          <geometry><box><size>1.0 0.12 0.006</size></box></geometry>
+          <material><ambient>1.0 1.0 0.1 1</ambient><diffuse>1.0 1.0 0.1 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

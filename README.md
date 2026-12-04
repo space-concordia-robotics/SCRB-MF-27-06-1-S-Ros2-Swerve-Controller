@@ -27,7 +27,7 @@ colcon build --packages-up-to swerve_controller drive_simulation --cmake-args -D
 ```
 
 ### 1. Terminal 1: Launch Simulation & Controller
-Launch with the default swerve controller (`swerve_controller` + `swervebot.urdf` + `flat.world`):
+Launch with the default swerve controller (`swerve_controller` + `swervebot.urdf` + `flat.sdf`):
 ```bash
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
@@ -38,7 +38,7 @@ To run with a specific controller, URDF, or world:
 ```bash
 source /opt/ros/jazzy/setup.bash
 source install/setup.bash
-ros2 launch drive_simulation sim.launch.py controller:=swerve_controller urdf:=swervebot.urdf world:=flat.world
+ros2 launch drive_simulation sim.launch.py controller:=swerve_controller urdf:=swervebot.urdf world:=flat.sdf
 ```
 
 ### 2. Terminal 2: Drive with Keyboard Teleop

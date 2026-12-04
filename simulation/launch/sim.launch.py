@@ -18,7 +18,7 @@ def generate_launch_description():
     )
     world_file = sl.declare_arg(
         "world",
-        default_value="flat.world",
+        default_value="flat.sdf",
         description="Gazebo world file in drive_simulation/worlds/",
     )
 
