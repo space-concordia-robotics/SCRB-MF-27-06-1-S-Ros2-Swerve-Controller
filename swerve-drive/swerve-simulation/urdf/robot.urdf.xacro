@@ -80,7 +80,7 @@
   <!-- Link: base_link -->
   <xacro:property name="link_base_link_radius" value="0.025" />
   <xacro:property name="link_base_link_inertial_mass_0_value" value="36.4066511101417" />
-  <xacro:property name="link_base_link_inertial_origin_0_xyz" value="-0.159441508318599 -0.00201297047389094 0.109571758615536" />
+  <xacro:property name="link_base_link_inertial_origin_0_xyz" value="0 -0.00201297047389094 0" /> <!-- change these values to fix center of mass-->
   <xacro:property name="link_base_link_inertial_origin_0_rpy" value="0 0 0" />
   <xacro:property name="link_base_link_inertial_inertia_0_ixx" value="1.5499283374339" />
   <xacro:property name="link_base_link_inertial_inertia_0_ixy" value="-0.00132549959175393" />
@@ -345,7 +345,7 @@
   <xacro:include filename="body/base.urdf.xacro" />
   <xacro:include filename="body/wheels.urdf.xacro" />
   <xacro:include filename="body/suspension.urdf.xacro" />
-  <xacro:include filename="body/arm.urdf.xacro" />
+  <!-- <xacro:include filename="body/arm.urdf.xacro" /> -->   <!-- commented this out to test the robot diff drive without the arm-->
   <!-- CONTROL ASSEMBLY: preview omits hardware; production uses CAN; simulation uses Gazebo ros2_control. -->
   <xacro:include filename="control/ros.urdf" />
   <xacro:include filename="control/gazebo.urdf" />
