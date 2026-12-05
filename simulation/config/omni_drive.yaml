@@ -1,0 +1,63 @@
+# Four-module swerve (scripts/omni_drive). linear.x, linear.y and angular.z at
+# rover_origin are independent. Geometry matches ackermann_drive.yaml: tyre
+# contact patches in the rover_origin frame, which sits midway between the
+# axles (URDF tread centres at x = +/-0.4449, y = +/-0.5038).
+omni_drive:
+  ros__parameters:
+    wheel_radius: 0.155161888768
+    wheelbase: 0.8898
+    track_width: 1.0076
+    rear_axle_x: -0.4449
+
+    # Steering joints are limited to +/-1.57 rad. A wheel that would steer past
+    # that is reversed and pointed the other way along the same line.
+    max_steering_angle: 1.57
+
+    max_linear_velocity: 1.0
+    max_linear_acceleration: 0.75
+    max_angular_velocity: 2.0
+    max_angular_acceleration: 2.0
+    # While translating, yaw stays at or below about 1.3 rad/s per 1 m/s so
+    # the turn center stays outside the wheels. Inner modules then steer at
+    # most this far (rad) from the travel direction. A pure spin is uncapped.
+    max_turn_heading: 1.0471975512
+    # Matches hardware.wheels.command_max in metadata.yaml (rad/s).
+    max_wheel_velocity: 10.0
+    # Full steering speed of each module. 9 rpm is 0.94 rad/s, so a 90° steer
+    # takes about 1.7 s. The command slews at this rate; wheel speed stays
+    # scaled down until the module reaches the target heading.
+    max_steering_rpm: 9.0
+    # Wheel speed stays full while steering error is inside this (rad) and
+    # eases to zero by three times this, so a turn blends instead of lurching.
+    steering_tolerance: 0.15
+
+    cmd_vel_timeout: 0.5
+    use_stamped_cmd_vel: true
+    publish_rate: 50.0
+
+    odom_frame_id: odom
+    # rover_origin is the URDF root; publishing odom -> base_link would give
+    # base_link a second parent.
+    base_frame_id: rover_origin
+    enable_odom_tf: true
+
+    # Order: front_left, front_right, back_left, back_right. Must match the
+    # joint order of wheel_velocity_controller and steering_hold_controller.
+    wheel_joints:
+    - front_left_wheel_joint
+    - front_right_wheel_joint
+    - back_left_wheel_joint
+    - back_right_wheel_joint
+    # Left wheel joint axes point along -y, so forward rolling is negative.
+    wheel_joint_directions: [-1.0, 1.0, -1.0, 1.0]
+    steering_joints:
+    - front_left_steering_joint
+    - front_right_steering_joint
+    - back_left_steering_joint
+    - back_right_steering_joint
+
+    wheel_command_topic: /wheel_velocity_controller/commands
+    steering_command_topic: /steering_hold_controller/commands
+
+    pose_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]
+    twist_covariance_diagonal: [0.001, 0.001, 0.001, 0.001, 0.001, 0.01]

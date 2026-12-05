@@ -1,9 +1,9 @@
 <?xml version="1.0"?>
 <?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
 <package format="3">
-    <name>swerve_simulation</name>
+    <name>drive_simulation</name>
     <version>0.0.0</version>
-    <description>TODO: Package description</description>
+    <description>Gazebo simulation for testing drivetrain ros2_control controllers</description>
     <maintainer email="will.free@spaceconcordia.ca">Will Free</maintainer>
     <license>MIT</license>
 

@@ -11,15 +11,15 @@ def generate_launch_description():
         "control": sl.control_arg,
     }
 
-    sl.robot_state_publisher(package="swerve_simulation", file="robot.urdf.xacro", xacro_args=mappings, strip_comments=True)
+    sl.robot_state_publisher(package="drive_simulation", file="robot.urdf.xacro", xacro_args=mappings, strip_comments=True)
 
-    sl.gz_launch(package="swerve_simulation", file="flat.world")
+    sl.gz_launch(package="drive_simulation", file="flat.sdf")
 
     sl.declare_gazebo_axes(z="0.5")
 
     gz_spawn_ceres = sl.spawn_gz_model(name="swervebot", spawn_args=sl.gazebo_axes_args())
 
-    controllers = sl.params(package="swerve_simulation", file="diff_drive_parameters.yaml")
+    controllers = sl.params(package="drive_simulation", file="diff_drive_parameters.yaml")
 
     # steering & wheel spawners are temporary
     diff_drive_spawner = sl.node(

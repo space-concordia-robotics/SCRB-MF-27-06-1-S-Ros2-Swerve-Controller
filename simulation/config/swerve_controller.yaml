@@ -13,7 +13,13 @@
   ros__parameters:
     wheelbase: 1.6
     track_width: 1.2
-    wheel_radius: 0.25
+    wheel_radius: 0.30
+    cmd_vel_timeout: 0.6
+
+    steering:
+      max_velocity: 0.9425
+      min_angle: -1.57
+      max_angle: 1.57
 
     modules:
       front_left:
