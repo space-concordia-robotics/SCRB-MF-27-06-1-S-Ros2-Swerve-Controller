@@ -30,3 +30,11 @@
 See: https://arxiv.org/pdf/2510.19054
 
 - [ ] Swerve-constraint critic
+
+# Future
+- joystick implementation
+- motor-load
+- sim reset
+- actual urdf implementation
+    - modify type of joint dynamically with respect to launched controller
+- ackerman
