@@ -13,14 +13,24 @@
     <xacro:property name="chassis_width" value="1.4"/>
     <xacro:property name="chassis_height" value="0.30"/>
 
-    <xacro:property name="wheel_radius" value="0.25"/>
+    <xacro:property name="wheel_radius" value="0.30"/> <!-- 300 mm true wheel radius -->
     <xacro:property name="wheel_width" value="0.16"/>
 
+    <xacro:property name="steering_radius" value="0.10"/> <!-- shared by steering visual, collision, and inertia -->
     <xacro:property name="steering_height" value="0.25"/>
 
-    <xacro:property name="chassis_mass" value="20.0"/>
-    <xacro:property name="steering_mass" value="1.0"/>
-    <xacro:property name="wheel_mass" value="2.0"/>
+    <!-- Total mass: 51.0 + 4 * (2.0 + 4.0) = 75.0 kg -->
+    <xacro:property name="chassis_mass" value="51.0"/>
+    <xacro:property name="steering_mass" value="2.0"/>
+    <xacro:property name="wheel_mass" value="4.0"/>
+    <xacro:property name="total_mass" value="${chassis_mass + 4.0 * (steering_mass + wheel_mass)}"/> <!-- keeps WheelSlip normal force synced with link masses -->
+
+    <!-- Contact & wheel slip physics -->
+    <xacro:property name="gravity" value="9.81"/> <!-- m/s^2, matches world <gravity> -->
+    <xacro:property name="wheel_friction" value="0.6"/> <!-- Coulomb friction coefficient -->
+    <xacro:property name="wheel_slip_ratio" value="0.5"/> <!-- target slip ratio at peak traction (mu = 0.6) -->
+    <xacro:property name="slip_compliance" value="${wheel_slip_ratio / wheel_friction}"/> <!-- s = compliance * (Ft / Fn) -->
+    <xacro:property name="wheel_normal_force" value="${total_mass * gravity / 4.0}"/> <!-- static load per wheel in N -->
 
     <material name="blue">
         <color rgba="0.1 0.3 0.8 1.0"/>
@@ -37,8 +47,10 @@
     <link name="base_link">
         <inertial>
             <mass value="${chassis_mass}"/>
-            <inertia ixx="5.0" ixy="0" ixz="0"
-                     iyy="8.0" iyz="0" izz="10.0"/>
+            <!-- solid box inertia -->
+            <inertia ixx="${chassis_mass * (chassis_width * chassis_width + chassis_height * chassis_height) / 12.0}" ixy="0" ixz="0"
+                     iyy="${chassis_mass * (chassis_length * chassis_length + chassis_height * chassis_height) / 12.0}" iyz="0"
+                     izz="${chassis_mass * (chassis_length * chassis_length + chassis_width * chassis_width) / 12.0}"/>
         </inertial>
 
         <visual>
@@ -59,20 +71,22 @@
         <link name="${prefix}_steering_link">
             <inertial>
                 <mass value="${steering_mass}"/>
-                <inertia ixx="0.01" ixy="0" ixz="0"
-                         iyy="0.01" iyz="0" izz="0.01"/>
+                <!-- solid Z-axis cylinder inertia -->
+                <inertia ixx="${steering_mass * (3.0 * steering_radius * steering_radius + steering_height * steering_height) / 12.0}" ixy="0" ixz="0"
+                         iyy="${steering_mass * (3.0 * steering_radius * steering_radius + steering_height * steering_height) / 12.0}" iyz="0"
+                         izz="${steering_mass * steering_radius * steering_radius / 2.0}"/>
             </inertial>
 
             <visual>
                 <geometry>
-                    <cylinder radius="0.10" length="${steering_height}"/>
+                    <cylinder radius="${steering_radius}" length="${steering_height}"/>
                 </geometry>
                 <material name="gray"/>
             </visual>
 
             <collision>
                 <geometry>
-                    <cylinder radius="0.10" length="${steering_height}"/>
+                    <cylinder radius="${steering_radius}" length="${steering_height}"/>
                 </geometry>
             </collision>
         </link>
@@ -89,8 +103,10 @@
         <link name="${prefix}_wheel_link">
             <inertial>
                 <mass value="${wheel_mass}"/>
-                <inertia ixx="0.02" ixy="0" ixz="0"
-                         iyy="0.02" iyz="0" izz="0.02"/>
+                <!-- solid Y-axis cylinder inertia (matches wheel spin axis) -->
+                <inertia ixx="${wheel_mass * (3.0 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}" ixy="0" ixz="0"
+                         iyy="${wheel_mass * wheel_radius * wheel_radius / 2.0}" iyz="0"
+                         izz="${wheel_mass * (3.0 * wheel_radius * wheel_radius + wheel_width * wheel_width) / 12.0}"/>
             </inertial>
 
             <visual>
@@ -120,8 +136,9 @@
 
         <gazebo reference="${prefix}_wheel_link">
             <!-- friction coefficients -->
-            <mu1>1.0</mu1>
-            <mu2>1.0</mu2>
+            <mu1>${wheel_friction}</mu1>
+            <mu2>${wheel_friction}</mu2>
+            <fdir1>0 0 1</fdir1> <!-- primary friction axis aligned with collision cylinder Z-axis (= wheel spin axis) -->
         </gazebo>
     </xacro:macro>
 
@@ -165,9 +182,27 @@
         <xacro:wheel_ros2_control_joint prefix="rear_right"/>
     </ros2_control>
 
+    <!-- Per-wheel config block for Gazebo's WheelSlip plugin -->
+    <xacro:macro name="wheel_slip_entry" params="prefix">
+        <wheel link_name="${prefix}_wheel_link">
+            <slip_compliance_lateral>${slip_compliance}</slip_compliance_lateral> <!-- sideways slip compliance -->
+            <slip_compliance_longitudinal>${slip_compliance}</slip_compliance_longitudinal> <!-- forward/backward slip compliance -->
+            <wheel_normal_force>${wheel_normal_force}</wheel_normal_force> <!-- static normal load (N) used to scale compliance -->
+            <wheel_radius>${wheel_radius}</wheel_radius> <!-- wheel radius (m) for rim speed calculation -->
+        </wheel>
+    </xacro:macro>
+
     <gazebo>
         <plugin name="gz_ros2_control::GazeboSimROS2ControlPlugin" filename="libgz_ros2_control-system.so">
             <parameters>$(arg controllers_file)</parameters>
+        </plugin>
+
+        <!-- Speed-independent wheel slip model (see friction.md) -->
+        <plugin filename="gz-sim-wheel-slip-system" name="gz::sim::systems::WheelSlip">
+            <xacro:wheel_slip_entry prefix="front_left"/>
+            <xacro:wheel_slip_entry prefix="front_right"/>
+            <xacro:wheel_slip_entry prefix="rear_left"/>
+            <xacro:wheel_slip_entry prefix="rear_right"/>
         </plugin>
     </gazebo>
 </robot>

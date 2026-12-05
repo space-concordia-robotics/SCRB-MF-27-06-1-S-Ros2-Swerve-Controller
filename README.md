@@ -43,6 +43,9 @@ ros2 launch drive_simulation sim.launch.py controller:=swerve_controller urdf:=s
 
 ### 2. Terminal 2: Drive with Keyboard Teleop
 Replace `swerve_controller` with the active controller name if launching a different controller:
+
+- `-p speed:=1.0` & `-p turn:=1.0`: Allows to override teleop_twist_keyboard.py, speed = 0.5 (m/s) and turn = 1.0 
+
 ```bash
 source /opt/ros/jazzy/setup.bash
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true -r cmd_vel:=/swerve_controller/cmd_vel

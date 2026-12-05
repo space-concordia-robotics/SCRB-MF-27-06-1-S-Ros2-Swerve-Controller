@@ -6,6 +6,8 @@
     <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
     <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
 
+    <gravity>0 0 -9.81</gravity>
+
     <!-- Physics & Scene (200 Hz, matching controller_manager update_rate) -->
     <physics name="default_physics" type="ode">
       <real_time_update_rate>200.0</real_time_update_rate>
@@ -42,8 +44,8 @@
           <surface>
             <friction>
               <ode>
-                <mu>1.2</mu>
-                <mu2>1.2</mu2>
+                <mu>0.6</mu>
+                <mu2>0.6</mu2>
               </ode>
             </friction>
           </surface>
@@ -81,7 +83,7 @@
         <collision name="deck_col">
           <pose>0 0.0026 0.1013 0.087266 0 0</pose>
           <geometry><box><size>2.5 3.0115 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0026 0.1013 0.087266 0 0</pose>
@@ -91,7 +93,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.1312 0 0 0</pose>
           <geometry><box><size>2.5 2.5 0.2625</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.1312 0 0 0</pose>
@@ -114,7 +116,7 @@
         <collision name="deck_col">
           <pose>0 0.0052 0.2349 0.174533 0 0</pose>
           <geometry><box><size>2.5 3.0463 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0052 0.2349 0.174533 0 0</pose>
@@ -124,7 +126,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.2645 0 0 0</pose>
           <geometry><box><size>2.5 2.5 0.5290</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.2645 0 0 0</pose>
@@ -147,7 +149,7 @@
         <collision name="deck_col">
           <pose>0 0.0078 0.3729 0.261799 0 0</pose>
           <geometry><box><size>2.5 3.1058 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0078 0.3729 0.261799 0 0</pose>
@@ -157,7 +159,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.4019 0 0 0</pose>
           <geometry><box><size>2.5 2.5 0.8038</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.4019 0 0 0</pose>
@@ -180,7 +182,7 @@
         <collision name="deck_col">
           <pose>0 0.0103 0.5178 0.349066 0 0</pose>
           <geometry><box><size>2.5 3.1925 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0103 0.5178 0.349066 0 0</pose>
@@ -190,7 +192,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.5460 0 0 0</pose>
           <geometry><box><size>2.5 2.5 1.0919</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.5460 0 0 0</pose>
@@ -213,7 +215,7 @@
         <collision name="deck_col">
           <pose>0 0.0127 0.6723 0.436332 0 0</pose>
           <geometry><box><size>2.5 3.3101 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0127 0.6723 0.436332 0 0</pose>
@@ -223,7 +225,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.6995 0 0 0</pose>
           <geometry><box><size>2.5 2.5 1.3989</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.6995 0 0 0</pose>
@@ -246,7 +248,7 @@
         <collision name="deck_col">
           <pose>0 0.0150 0.8400 0.523599 0 0</pose>
           <geometry><box><size>2.5 3.4641 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0150 0.8400 0.523599 0 0</pose>
@@ -256,7 +258,7 @@
         <collision name="landing_col">
           <pose>0 2.75 0.8660 0 0 0</pose>
           <geometry><box><size>2.5 2.5 1.7321</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 0.8660 0 0 0</pose>
@@ -279,7 +281,7 @@
         <collision name="deck_col">
           <pose>0 0.0172 1.0257 0.610865 0 0</pose>
           <geometry><box><size>2.5 3.6623 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0172 1.0257 0.610865 0 0</pose>
@@ -289,7 +291,7 @@
         <collision name="landing_col">
           <pose>0 2.75 1.0503 0 0 0</pose>
           <geometry><box><size>2.5 2.5 2.1006</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 1.0503 0 0 0</pose>
@@ -312,7 +314,7 @@
         <collision name="deck_col">
           <pose>0 0.0193 1.2357 0.698132 0 0</pose>
           <geometry><box><size>2.5 3.9162 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0193 1.2357 0.698132 0 0</pose>
@@ -322,7 +324,7 @@
         <collision name="landing_col">
           <pose>0 2.75 1.2586 0 0 0</pose>
           <geometry><box><size>2.5 2.5 2.5173</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 1.2586 0 0 0</pose>
@@ -345,7 +347,7 @@
         <collision name="deck_col">
           <pose>0 0.0212 1.4788 0.785398 0 0</pose>
           <geometry><box><size>2.5 4.2426 0.06</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="deck_vis">
           <pose>0 0.0212 1.4788 0.785398 0 0</pose>
@@ -355,7 +357,7 @@
         <collision name="landing_col">
           <pose>0 2.75 1.5000 0 0 0</pose>
           <geometry><box><size>2.5 2.5 3.0000</size></box></geometry>
-          <surface><friction><ode><mu>1.2</mu><mu2>1.2</mu2></ode></friction></surface>
+          <surface><friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction></surface>
         </collision>
         <visual name="landing_vis">
           <pose>0 2.75 1.5000 0 0 0</pose>

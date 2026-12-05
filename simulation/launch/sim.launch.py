@@ -34,7 +34,7 @@ def generate_launch_description():
 
     sl.gz_launch(package="drive_simulation", file=world_file)
 
-    sl.declare_gazebo_axes(z="0.5")
+    sl.declare_gazebo_axes(z="0.6")
 
     gz_spawn_robot = sl.spawn_gz_model(name="robot", spawn_args=sl.gazebo_axes_args())
 
