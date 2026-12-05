@@ -28,8 +28,8 @@
     <!-- Contact & wheel slip physics -->
     <xacro:property name="gravity" value="9.81"/> <!-- m/s^2, matches world <gravity> -->
     <xacro:property name="wheel_friction" value="0.6"/> <!-- Coulomb friction coefficient -->
-    <xacro:property name="" value="0.5"/> <!-- target slip ratio at peak traction (mu = 0.6) -->
-    <xacro:property name="slip_compliawheel_slip_rationce" value="${wheel_slip_ratio / wheel_friction}"/> <!-- s = compliance * (Ft / Fn) -->
+    <xacro:property name="slip_compliance" value="0.5"/> <!-- target slip ratio at peak traction (mu = 0.6) -->
+    <xacro:property name="wheel_slip_ratio" value="${wheel_slip_ratio / wheel_friction}"/> <!-- s = compliance * (Ft / Fn) -->
     <xacro:property name="wheel_normal_force" value="${total_mass * gravity / 4.0}"/> <!-- static load per wheel in N -->
 
     <material name="blue">
