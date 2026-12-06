@@ -12,5 +12,5 @@ __pycache__/
 *.egg-info/
 
 
-simulation/urdf/mesh
+swerve-drive/swerve-simulation/urdf/mesh
 
