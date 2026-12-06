@@ -100,3 +100,15 @@ graph TD;
 
 ### Custom controllers to implement:
 - Double Ackermann Steering Controller
+
+
+## command to publish to the controller to test 
+
+ros2 topic pub -r 10 /diff_drive_base_controller/cmd_vel \
+  geometry_msgs/msg/TwistStamped \
+  "{header: {frame_id: 'base_link'}, twist: {linear: {x: 0.0}, angular: {z: 0.2}}}"
+
+run the built-in teleop twsit keyboard 
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true -r cmd_vel:=/diff_drive_base_controller/cmd_vel 
+

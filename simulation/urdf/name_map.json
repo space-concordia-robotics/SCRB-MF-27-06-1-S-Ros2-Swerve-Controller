@@ -1,0 +1,36 @@
+{
+  "links": {
+    "base_link": "base_link",
+    "bl_swerve_yaw_link": "back_left_steering_link",
+    "bl_wheel_link": "back_left_wheel_link",
+    "br_swerve_yaw_link": "back_right_steering_link",
+    "br_wheel_link": "back_right_wheel_link",
+    "elbow_pitch_link": "elbow_pitch_link",
+    "elbow_roll_link": "elbow_roll_link",
+    "fl_swerve_yaw_link": "front_left_steering_link",
+    "fl_wheel_link": "front_left_wheel_link",
+    "fr_swerve_yaw_link": "front_right_steering_link",
+    "fr_wheel_link": "front_right_wheel_link",
+    "shoulder_pitch_link": "shoulder_pitch_link",
+    "shoulder_yaw_link": "shoulder_yaw_link",
+    "wrist_pitch_link": "wrist_pitch_link",
+    "wrist_roll_link": "wrist_roll_link"
+  },
+  "joints": {
+    "shoulder_yaw": "shoulder_yaw_joint",
+    "shoulder_pitch": "shoulder_pitch_joint",
+    "elbow_pitch": "elbow_pitch_joint",
+    "elbow_roll": "elbow_roll_joint",
+    "wrist_pitch": "wrist_pitch_joint",
+    "wrist_roll": "wrist_roll_joint",
+    "fr_swerve_yaw": "front_right_steering_joint",
+    "fr_wheel": "front_right_wheel_joint",
+    "br_swerve_yaw": "back_right_steering_joint",
+    "br_wheel": "back_right_wheel_joint",
+    "fl_swerve_yaw": "front_left_steering_joint",
+    "fl_wheel": "front_left_wheel_joint",
+    "bl_swerve_yaw": "back_left_steering_joint",
+    "bl_wheel": "back_left_wheel_joint"
+  },
+  "collisions": []
+}

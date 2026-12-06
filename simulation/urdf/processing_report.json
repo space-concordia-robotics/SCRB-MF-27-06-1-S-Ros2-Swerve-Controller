@@ -1,0 +1,895 @@
+{
+  "schema_version": 3,
+  "source": "Intro_URDF/urdf/intro_rover_description.xacro",
+  "name_map": {
+    "links": {
+      "base_link": "base_link",
+      "bl_swerve_yaw_link": "back_left_steering_link",
+      "bl_wheel_link": "back_left_wheel_link",
+      "br_swerve_yaw_link": "back_right_steering_link",
+      "br_wheel_link": "back_right_wheel_link",
+      "elbow_pitch_link": "elbow_pitch_link",
+      "elbow_roll_link": "elbow_roll_link",
+      "fl_swerve_yaw_link": "front_left_steering_link",
+      "fl_wheel_link": "front_left_wheel_link",
+      "fr_swerve_yaw_link": "front_right_steering_link",
+      "fr_wheel_link": "front_right_wheel_link",
+      "shoulder_pitch_link": "shoulder_pitch_link",
+      "shoulder_yaw_link": "shoulder_yaw_link",
+      "wrist_pitch_link": "wrist_pitch_link",
+      "wrist_roll_link": "wrist_roll_link"
+    },
+    "joints": {
+      "shoulder_yaw": "shoulder_yaw_joint",
+      "shoulder_pitch": "shoulder_pitch_joint",
+      "elbow_pitch": "elbow_pitch_joint",
+      "elbow_roll": "elbow_roll_joint",
+      "wrist_pitch": "wrist_pitch_joint",
+      "wrist_roll": "wrist_roll_joint",
+      "fr_swerve_yaw": "front_right_steering_joint",
+      "fr_wheel": "front_right_wheel_joint",
+      "br_swerve_yaw": "back_right_steering_joint",
+      "br_wheel": "back_right_wheel_joint",
+      "fl_swerve_yaw": "front_left_steering_joint",
+      "fl_wheel": "front_left_wheel_joint",
+      "bl_swerve_yaw": "back_left_steering_joint",
+      "bl_wheel": "back_left_wheel_joint"
+    },
+    "collisions": []
+  },
+  "inventory": {
+    "subsystems": {
+      "base": {
+        "label": "ROVER BODY",
+        "detected": true,
+        "modeled": true,
+        "links": [
+          "base_link"
+        ],
+        "cad_geometry_links": [
+          "base_link"
+        ],
+        "frame_only_links": []
+      },
+      "wheels": {
+        "label": "WHEELS",
+        "detected": true,
+        "modeled": true,
+        "links": [
+          "back_left_wheel_link",
+          "back_right_wheel_link",
+          "front_left_wheel_link",
+          "front_right_wheel_link"
+        ],
+        "cad_geometry_links": [
+          "back_left_wheel_link",
+          "back_right_wheel_link",
+          "front_left_wheel_link",
+          "front_right_wheel_link"
+        ],
+        "frame_only_links": []
+      },
+      "steering": {
+        "label": "STEERING",
+        "detected": true,
+        "modeled": true,
+        "links": [
+          "back_left_steering_link",
+          "back_right_steering_link",
+          "front_left_steering_link",
+          "front_right_steering_link"
+        ],
+        "cad_geometry_links": [
+          "back_left_steering_link",
+          "back_right_steering_link",
+          "front_left_steering_link",
+          "front_right_steering_link"
+        ],
+        "frame_only_links": []
+      },
+      "suspension": {
+        "label": "BOGIE / SUSPENSION",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "differential_bar": {
+        "label": "DIFFERENTIAL BAR",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "arm": {
+        "label": "ARM",
+        "detected": true,
+        "modeled": true,
+        "links": [
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ],
+        "cad_geometry_links": [
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ],
+        "frame_only_links": []
+      },
+      "drill": {
+        "label": "DRILL",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "payload": {
+        "label": "PAYLOAD",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "autonomy": {
+        "label": "AUTONOMY MODULE",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "camera_mast": {
+        "label": "CAMERA MAST",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "antenna_mast": {
+        "label": "ANTENNA TOWER",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "mast": {
+        "label": "OTHER MAST",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "antenna": {
+        "label": "ANTENNA",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "camera": {
+        "label": "CAMERA",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      },
+      "sil": {
+        "label": "SIL",
+        "detected": false,
+        "modeled": false,
+        "links": [],
+        "cad_geometry_links": [],
+        "frame_only_links": []
+      }
+    },
+    "configurations": {
+      "ERC_Science": {
+        "enabled_modules": [
+          "arm",
+          "drill",
+          "payload",
+          "mast"
+        ],
+        "disabled_modules": [
+          "autonomy"
+        ],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ]
+      },
+      "ERC_Arm": {
+        "enabled_modules": [
+          "arm",
+          "drill",
+          "payload",
+          "mast"
+        ],
+        "disabled_modules": [
+          "autonomy"
+        ],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ]
+      },
+      "ERC_Autonomy": {
+        "enabled_modules": [
+          "arm",
+          "drill",
+          "payload",
+          "autonomy",
+          "mast"
+        ],
+        "disabled_modules": [],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ]
+      },
+      "URC_Science": {
+        "enabled_modules": [
+          "payload",
+          "mast"
+        ],
+        "disabled_modules": [
+          "arm",
+          "drill",
+          "autonomy"
+        ],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link"
+        ]
+      },
+      "URC_Arm": {
+        "enabled_modules": [
+          "arm",
+          "mast"
+        ],
+        "disabled_modules": [
+          "drill",
+          "payload",
+          "autonomy"
+        ],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "elbow_pitch_link",
+          "elbow_roll_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link",
+          "shoulder_pitch_link",
+          "shoulder_yaw_link",
+          "wrist_pitch_link",
+          "wrist_roll_link"
+        ]
+      },
+      "URC_Autonomy": {
+        "enabled_modules": [
+          "autonomy",
+          "mast"
+        ],
+        "disabled_modules": [
+          "arm",
+          "drill",
+          "payload"
+        ],
+        "included_links": [
+          "back_left_steering_link",
+          "back_left_wheel_link",
+          "back_right_steering_link",
+          "back_right_wheel_link",
+          "base_link",
+          "front_left_steering_link",
+          "front_left_wheel_link",
+          "front_right_steering_link",
+          "front_right_wheel_link"
+        ]
+      }
+    },
+    "unclassified_links": []
+  },
+  "semantics": {
+    "categories": {
+      "base_link": "base",
+      "shoulder_yaw_link": "arm",
+      "shoulder_pitch_link": "arm",
+      "elbow_pitch_link": "arm",
+      "elbow_roll_link": "arm",
+      "wrist_pitch_link": "arm",
+      "wrist_roll_link": "arm",
+      "front_right_steering_link": "steering",
+      "front_right_wheel_link": "wheels",
+      "back_right_steering_link": "steering",
+      "back_right_wheel_link": "wheels",
+      "front_left_steering_link": "steering",
+      "front_left_wheel_link": "wheels",
+      "back_left_steering_link": "steering",
+      "back_left_wheel_link": "wheels"
+    },
+    "requirements": {
+      "base_link": [],
+      "shoulder_yaw_link": [
+        "arm"
+      ],
+      "shoulder_pitch_link": [
+        "arm"
+      ],
+      "elbow_pitch_link": [
+        "arm"
+      ],
+      "elbow_roll_link": [
+        "arm"
+      ],
+      "wrist_pitch_link": [
+        "arm"
+      ],
+      "wrist_roll_link": [
+        "arm"
+      ],
+      "front_right_steering_link": [],
+      "front_right_wheel_link": [],
+      "back_right_steering_link": [],
+      "back_right_wheel_link": [],
+      "front_left_steering_link": [],
+      "front_left_wheel_link": [],
+      "back_left_steering_link": [],
+      "back_left_wheel_link": []
+    },
+    "wheel_bindings": [
+      {
+        "link": "front_left_wheel_link",
+        "joint": "front_left_wheel_joint",
+        "role": "front_left"
+      },
+      {
+        "link": "front_right_wheel_link",
+        "joint": "front_right_wheel_joint",
+        "role": "front_right"
+      },
+      {
+        "link": "back_left_wheel_link",
+        "joint": "back_left_wheel_joint",
+        "role": "back_left"
+      },
+      {
+        "link": "back_right_wheel_link",
+        "joint": "back_right_wheel_joint",
+        "role": "back_right"
+      }
+    ],
+    "steering_bindings": [
+      {
+        "link": "front_left_steering_link",
+        "joint": "front_left_steering_joint",
+        "role": "front_left"
+      },
+      {
+        "link": "front_right_steering_link",
+        "joint": "front_right_steering_joint",
+        "role": "front_right"
+      },
+      {
+        "link": "back_left_steering_link",
+        "joint": "back_left_steering_joint",
+        "role": "back_left"
+      },
+      {
+        "link": "back_right_steering_link",
+        "joint": "back_right_steering_joint",
+        "role": "back_right"
+      }
+    ],
+    "production_issues": [
+      "hardware.wheels.production_plugin is not configured",
+      "hardware.wheels.can_ids.front_left is not assigned",
+      "hardware.wheels.can_ids.front_right is not assigned",
+      "hardware.wheels.can_ids.back_left is not assigned",
+      "hardware.wheels.can_ids.back_right is not assigned",
+      "hardware.steering.production_plugin is not configured",
+      "hardware.steering.can_ids.front_left is not assigned",
+      "hardware.steering.can_ids.front_right is not assigned",
+      "hardware.steering.can_ids.back_left is not assigned",
+      "hardware.steering.can_ids.back_right is not assigned"
+    ],
+    "sil_parent_candidates": [
+      "base_link"
+    ],
+    "warnings": [
+      "hardware.wheels.production_plugin is not configured",
+      "hardware.wheels.can_ids.front_left is not assigned",
+      "hardware.wheels.can_ids.front_right is not assigned",
+      "hardware.wheels.can_ids.back_left is not assigned",
+      "hardware.wheels.can_ids.back_right is not assigned",
+      "hardware.steering.production_plugin is not configured",
+      "hardware.steering.can_ids.front_left is not assigned",
+      "hardware.steering.can_ids.front_right is not assigned",
+      "hardware.steering.can_ids.back_left is not assigned",
+      "hardware.steering.can_ids.back_right is not assigned",
+      "Swerve group controllers accept four wheel speeds and four steering angles. A chassis cmd_vel-to-swerve converter and odometry are not generated.",
+      "No drill subtree in CAD; selecting it does not invent geometry.",
+      "No payload subtree in CAD; selecting it does not invent geometry.",
+      "No autonomy subtree in CAD; selecting it does not invent geometry.",
+      "No mast subtree in CAD; selecting it does not invent geometry."
+    ],
+    "control_complete": true,
+    "production_ready": false
+  },
+  "profile_defaults": {
+    "configuration": "ERC_Arm",
+    "mast": "auto"
+  },
+  "environment_defaults": {
+    "mode": "preview",
+    "geometry": "cylinders"
+  },
+  "source_sha256": "0b9ac219ee2949479c067bee5300249d8c1f816ec689cc20eb6aa8e03d94c651",
+  "cad_root": "base_link",
+  "root_frame": "rover_origin",
+  "cad_rpy": [
+    0,
+    0,
+    0
+  ],
+  "footprint_links": [
+    "back_left_wheel_link",
+    "back_right_wheel_link",
+    "front_left_wheel_link",
+    "front_right_wheel_link"
+  ],
+  "footprint_bounds_oriented_cad": [
+    [
+      -0.6210420301092829,
+      -0.5738462161179565,
+      -0.4044309570009315
+    ],
+    [
+      0.5784420301092832,
+      0.5738500018756966,
+      -0.07285137898992122
+    ]
+  ],
+  "origin_in_oriented_cad": [
+    -0.021299999999999875,
+    1.8928788700356414e-06,
+    0.0
+  ],
+  "wheel_links": [
+    "back_left_wheel_link",
+    "back_right_wheel_link",
+    "front_left_wheel_link",
+    "front_right_wheel_link"
+  ],
+  "parameter_prefixes": {
+    "base_link": "link_base_link",
+    "shoulder_yaw_link": "link_shoulder_yaw_link",
+    "shoulder_pitch_link": "link_shoulder_pitch_link",
+    "elbow_pitch_link": "link_elbow_pitch_link",
+    "elbow_roll_link": "link_elbow_roll_link",
+    "wrist_pitch_link": "link_wrist_pitch_link",
+    "wrist_roll_link": "link_wrist_roll_link",
+    "front_right_steering_link": "link_front_right_steering_link",
+    "front_right_wheel_link": "link_front_right_wheel_link",
+    "back_right_steering_link": "link_back_right_steering_link",
+    "back_right_wheel_link": "link_back_right_wheel_link",
+    "front_left_steering_link": "link_front_left_steering_link",
+    "front_left_wheel_link": "link_front_left_wheel_link",
+    "back_left_steering_link": "link_back_left_steering_link",
+    "back_left_wheel_link": "link_back_left_wheel_link"
+  },
+  "cylinders": {
+    "base_link": {
+      "xyz": [
+        -0.08013662695884705,
+        0.0,
+        0.6844857065007091
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.845087669677347,
+      "length": 1.4094464126974344
+    },
+    "shoulder_yaw_link": {
+      "xyz": [
+        -0.022325001657009125,
+        -3.0919909477233887e-07,
+        0.0685156648978591
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.11773679253472205,
+      "length": 0.17903132922947407
+    },
+    "shoulder_pitch_link": {
+      "xyz": [
+        -0.21153130382299423,
+        0.11045552731957287,
+        0.003853207454085351
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        0.0
+      ],
+      "radius": 0.10904224789845653,
+      "length": 0.5228204280138016
+    },
+    "elbow_pitch_link": {
+      "xyz": [
+        -0.01157500222325325,
+        0.10263565368950367,
+        -0.08299999684095383
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.10387854585564929,
+      "length": 0.33800001442432404
+    },
+    "elbow_roll_link": {
+      "xyz": [
+        0.3998250141739845,
+        0.00017745979130268097,
+        -0.08218230120837688
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        0.0
+      ],
+      "radius": 0.1205541124945482,
+      "length": 0.5303500145673752
+    },
+    "wrist_pitch_link": {
+      "xyz": [
+        0.009173482656478882,
+        -0.18607500195503235,
+        0.03299778886139393
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.07559998221026999,
+      "length": 0.16624919697642326
+    },
+    "wrist_roll_link": {
+      "xyz": [
+        0.0928036030381918,
+        0.0,
+        -0.009888200089335438
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        0.0
+      ],
+      "radius": 0.07653393526340503,
+      "length": 0.3016072101891041
+    },
+    "front_right_steering_link": {
+      "xyz": [
+        0.0,
+        0.032853785902261734,
+        -0.09869895689189434
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.08410552642341151,
+      "length": 0.29539791122078896
+    },
+    "front_right_wheel_link": {
+      "xyz": [
+        -0.0003307685256004292,
+        0.06856000109110028,
+        0.0001227930188179058
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "radius": 0.15515045553930748,
+      "length": 0.14012000593356788
+    },
+    "back_right_steering_link": {
+      "xyz": [
+        0.0,
+        0.032853785902261734,
+        -0.09869895689189434
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.08410552642341151,
+      "length": 0.29539791122078896
+    },
+    "back_right_wheel_link": {
+      "xyz": [
+        0.0003080219030380291,
+        0.06856000109110028,
+        0.00010997802019119683
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        1.5707963267948966
+      ],
+      "radius": 0.1551733219969472,
+      "length": 0.14012000593356788
+    },
+    "front_left_steering_link": {
+      "xyz": [
+        0.0,
+        -0.032853785902261734,
+        -0.09869895689189434
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.08410552642341151,
+      "length": 0.29539791122078896
+    },
+    "front_left_wheel_link": {
+      "xyz": [
+        -0.00030802190303802073,
+        -0.06856000109110028,
+        0.00010997802019119683
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        -1.5707963267948966
+      ],
+      "radius": 0.1551733219969472,
+      "length": 0.14012000593356788
+    },
+    "back_left_steering_link": {
+      "xyz": [
+        0.0,
+        -0.032853785902261734,
+        -0.09869895689189434
+      ],
+      "rpy": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "radius": 0.08410552642341151,
+      "length": 0.29539791122078896
+    },
+    "back_left_wheel_link": {
+      "xyz": [
+        0.0003307685256004375,
+        -0.06856000109110028,
+        0.0001227930188179058
+      ],
+      "rpy": [
+        0.0,
+        1.5707963267948966,
+        -1.5707963267948966
+      ],
+      "radius": 0.15515045553930748,
+      "length": 0.14012000593356788
+    }
+  },
+  "mesh_jobs": [
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/base_link.STL",
+      "source_relative_path": "meshes/base_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/base_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/base_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/base_link.STL",
+      "sha256": "800a49e6a747b8c51001144c49f0d7a61bf038cf01d75cfc624cd61aea32cd32"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/shoulder_yaw_link.STL",
+      "source_relative_path": "meshes/shoulder_yaw_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/shoulder_yaw_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/shoulder_yaw_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/shoulder_yaw_link.STL",
+      "sha256": "e741ba65cbc338c845e05e403ca2f85b61c3fca6d772349da96836af9427fa0f"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/shoulder_pitch_link.STL",
+      "source_relative_path": "meshes/shoulder_pitch_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/shoulder_pitch_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/shoulder_pitch_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/shoulder_pitch_link.STL",
+      "sha256": "2f4ac208b0f46000ee829534bb938b359db09d60f91e0ff2a95d7c1599e72b61"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/elbow_pitch_link.STL",
+      "source_relative_path": "meshes/elbow_pitch_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/elbow_pitch_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/elbow_pitch_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/elbow_pitch_link.STL",
+      "sha256": "45a72a01fcd610cc297794db4d7a59a8526e817383bd5e747413bb68347bf7c4"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/elbow_roll_link.STL",
+      "source_relative_path": "meshes/elbow_roll_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/elbow_roll_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/elbow_roll_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/elbow_roll_link.STL",
+      "sha256": "774971be0ebca59bc38f70c53df473639040967069cfa4915273d1e567ed8459"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/wrist_pitch_link.STL",
+      "source_relative_path": "meshes/wrist_pitch_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/wrist_pitch_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/wrist_pitch_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/wrist_pitch_link.STL",
+      "sha256": "0bc5b4da17f81e30e4a2d113f3c85a82b7f4230aa28e276c1f3b884c5e3ca40f"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/wrist_roll_link.STL",
+      "source_relative_path": "meshes/wrist_roll_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/wrist_roll_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/wrist_roll_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/wrist_roll_link.STL",
+      "sha256": "b26548b9075c8684d7198c2a3f7fa90a709c97eeffbf09b28ef15b22d27e61d6"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/fr_swerve_yaw_link.STL",
+      "source_relative_path": "meshes/fr_swerve_yaw_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/fr_swerve_yaw_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/fr_swerve_yaw_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/fr_swerve_yaw_link.STL",
+      "sha256": "70191a8fc184887275da7d3863f7643564213b1d6aea4a8f2d4d891f6759bc15"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/fr_wheel_link.STL",
+      "source_relative_path": "meshes/fr_wheel_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/fr_wheel_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/fr_wheel_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/fr_wheel_link.STL",
+      "sha256": "9b03fa2f2499ab5a76e53043ccd8aff9cf5e37eac391997ef134dccea60d301c"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/br_swerve_yaw_link.STL",
+      "source_relative_path": "meshes/br_swerve_yaw_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/br_swerve_yaw_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/br_swerve_yaw_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/br_swerve_yaw_link.STL",
+      "sha256": "9d351e5002c1cd0bfdf147380b4e390c38b400d9c0edfc2130aaa6990735ca2c"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/br_wheel_link.STL",
+      "source_relative_path": "meshes/br_wheel_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/br_wheel_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/br_wheel_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/br_wheel_link.STL",
+      "sha256": "3bf6719a28ec6d87b9425ce0679942dab0813e730e4e45a099407e2114b39fd9"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/fl_swerve_yaw_link.STL",
+      "source_relative_path": "meshes/fl_swerve_yaw_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/fl_swerve_yaw_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/fl_swerve_yaw_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/fl_swerve_yaw_link.STL",
+      "sha256": "b7be163334b715ddd4eb45f25b37e0210f215c7531a27e7f6fe19f12d387daee"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/fl_wheel_link.STL",
+      "source_relative_path": "meshes/fl_wheel_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/fl_wheel_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/fl_wheel_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/fl_wheel_link.STL",
+      "sha256": "510ac79f3ad8858483ed5d641994585324a04ff928da4210454f83140d020b98"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/bl_swerve_yaw_link.STL",
+      "source_relative_path": "meshes/bl_swerve_yaw_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/bl_swerve_yaw_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/bl_swerve_yaw_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/bl_swerve_yaw_link.STL",
+      "sha256": "6de4d871ea7570871bd76f4b673cb61549bc67686d8df52ed7884d3dc7f8ec26"
+    },
+    {
+      "source_uri": "package://urdf_viewer_pkg/URDF_Imports/Intro_URDF/meshes/bl_wheel_link.STL",
+      "source_relative_path": "meshes/bl_wheel_link.STL",
+      "high_relative_path": "mesh/HIGH/meshes/bl_wheel_link.STL",
+      "simplified_relative_path": "mesh/LOW/meshes/bl_wheel_link.STL",
+      "generated_uri": "file://${mesh_root}/${mesh_level}/meshes/bl_wheel_link.STL",
+      "sha256": "e5e3b98a478d0abecba7b70a74a89e414e3055fe4296e1c1f0c33098ab878a9b"
+    }
+  ],
+  "mesh_simplification": {
+    "status": "reserved",
+    "target_faces": null,
+    "output_directory": "mesh/LOW"
+  },
+  "notes": [
+    "Auto footprint uses wheel visual bounds, or the CAD root bounds if no wheels are identified.",
+    "CAD axes assumed Z-up unless --cad-rpy is supplied; no semantic forward/up direction can be inferred reliably.",
+    "Non-wheel links connect their local origin to each child joint with thin cylinders; terminal links use a fitted pose/length.",
+    "Repeated cylinder geometry uses shared macros; CAD asymmetries and joint axes are preserved, not force-mirrored.",
+    "Cylinders are approximate; changing geometry dimensions does not recompute CAD inertia or joint placement.",
+    "Primitive input bounds are conservative; STL bounds use every vertex."
+  ]
+}
