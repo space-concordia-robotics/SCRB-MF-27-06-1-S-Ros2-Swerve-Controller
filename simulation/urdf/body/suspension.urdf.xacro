@@ -112,40 +112,40 @@
       </xacro:unless>
     </xacro:if>
   </link>
-  <joint name="front_right_steering_joint" type="${'fixed' if selected_mode == 'simulation' else 'revolute'}">
+  <joint name="front_right_steering_joint" type="${'fixed' if controller_type == 'diff_drive' else 'revolute'}">
     <origin xyz="${joint_front_right_steering_joint_origin_0_xyz}" rpy="${joint_front_right_steering_joint_origin_0_rpy}" />
     <parent link="base_link" />
     <child link="front_right_steering_link" />
-    <xacro:unless value="${selected_mode == 'simulation'}">
-      <axis xyz="${joint_front_right_steering_joint_axis_0_xyz}" />
-      <limit lower="${joint_front_right_steering_joint_limit_0_lower}" upper="${joint_front_right_steering_joint_limit_0_upper}" effort="${joint_front_right_steering_joint_limit_0_effort}" velocity="${joint_front_right_steering_joint_limit_0_velocity}" />
-    </xacro:unless>
+    <!-- <xacro:unless value="${selected_mode == 'simulation'}"> -->
+    <axis xyz="${joint_front_right_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_front_right_steering_joint_limit_0_lower}" upper="${joint_front_right_steering_joint_limit_0_upper}" effort="${joint_front_right_steering_joint_limit_0_effort}" velocity="${joint_front_right_steering_joint_limit_0_velocity}" />
+    <!-- </xacro:unless> -->
   </joint>
-  <joint name="back_right_steering_joint" type="${'fixed' if selected_mode == 'simulation' else 'revolute'}">
+  <joint name="back_right_steering_joint" type="${'fixed' if controller_type in ['diff_drive', 'ackermann_drive'] else 'revolute'}">
     <origin xyz="${joint_back_right_steering_joint_origin_0_xyz}" rpy="${joint_back_right_steering_joint_origin_0_rpy}" />
     <parent link="base_link" />
     <child link="back_right_steering_link" />
-    <xacro:unless value="${selected_mode == 'simulation'}">
-      <axis xyz="${joint_back_right_steering_joint_axis_0_xyz}" />
-      <limit lower="${joint_back_right_steering_joint_limit_0_lower}" upper="${joint_back_right_steering_joint_limit_0_upper}" effort="${joint_back_right_steering_joint_limit_0_effort}" velocity="${joint_back_right_steering_joint_limit_0_velocity}" />
-    </xacro:unless>
+    <!-- <xacro:unless value="${selected_mode == 'simulation'}"> -->
+    <axis xyz="${joint_back_right_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_back_right_steering_joint_limit_0_lower}" upper="${joint_back_right_steering_joint_limit_0_upper}" effort="${joint_back_right_steering_joint_limit_0_effort}" velocity="${joint_back_right_steering_joint_limit_0_velocity}" />
+    <!-- </xacro:unless> -->
   </joint>
-  <joint name="front_left_steering_joint" type="${'fixed' if selected_mode == 'simulation' else 'revolute'}">
+  <joint name="front_left_steering_joint" type="${'fixed' if controller_type == 'diff_drive' else 'revolute'}">
     <origin xyz="${joint_front_left_steering_joint_origin_0_xyz}" rpy="${joint_front_left_steering_joint_origin_0_rpy}" />
     <parent link="base_link" />
     <child link="front_left_steering_link" />
-    <xacro:unless value="${selected_mode == 'simulation'}">
-      <axis xyz="${joint_front_left_steering_joint_axis_0_xyz}" />
-      <limit lower="${joint_front_left_steering_joint_limit_0_lower}" upper="${joint_front_left_steering_joint_limit_0_upper}" effort="${joint_front_left_steering_joint_limit_0_effort}" velocity="${joint_front_left_steering_joint_limit_0_velocity}" />
-    </xacro:unless>
+    <!-- <xacro:unless value="${selected_mode == 'simulation'}"> -->
+    <axis xyz="${joint_front_left_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_front_left_steering_joint_limit_0_lower}" upper="${joint_front_left_steering_joint_limit_0_upper}" effort="${joint_front_left_steering_joint_limit_0_effort}" velocity="${joint_front_left_steering_joint_limit_0_velocity}" />
+    <!-- </xacro:unless> -->
   </joint>
-  <joint name="back_left_steering_joint" type="${'fixed' if selected_mode == 'simulation' else 'revolute'}">
+  <joint name="back_left_steering_joint" type="${'fixed' if controller_type in  ['diff_drive', 'ackermann_drive'] else 'revolute'}">
     <origin xyz="${joint_back_left_steering_joint_origin_0_xyz}" rpy="${joint_back_left_steering_joint_origin_0_rpy}" />
     <parent link="base_link" />
     <child link="back_left_steering_link" />
-    <xacro:unless value="${selected_mode == 'simulation'}">
-      <axis xyz="${joint_back_left_steering_joint_axis_0_xyz}" />
-      <limit lower="${joint_back_left_steering_joint_limit_0_lower}" upper="${joint_back_left_steering_joint_limit_0_upper}" effort="${joint_back_left_steering_joint_limit_0_effort}" velocity="${joint_back_left_steering_joint_limit_0_velocity}" />
-    </xacro:unless>
+    <!-- <xacro:unless value="${selected_mode == 'simulation'}"> -->
+    <axis xyz="${joint_back_left_steering_joint_axis_0_xyz}" />
+    <limit lower="${joint_back_left_steering_joint_limit_0_lower}" upper="${joint_back_left_steering_joint_limit_0_upper}" effort="${joint_back_left_steering_joint_limit_0_effort}" velocity="${joint_back_left_steering_joint_limit_0_velocity}" />
+    <!-- </xacro:unless> -->
   </joint>
 </robot>

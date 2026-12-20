@@ -6,9 +6,14 @@
   <xacro:arg name="mast" default="${metadata['defaults']['mast']}" />
   <xacro:arg name="mode" default="${metadata['environment']['mode']}" />
   <xacro:arg name="geometry" default="${metadata['environment']['geometry']}" />
+  <xacro:arg name="controller_type" default="swerve_controller"/>
+  <xacro:arg name="controllers_file" default="" />
+
   <xacro:property name="selected_configuration" value="$(arg configuration)" />
   <xacro:property name="selected_mode" value="$(arg mode)" />
   <xacro:property name="selected_geometry" value="$(arg geometry)" />
+  <xacro:property name="controller_type" value="$(arg controller_type)" />
+
   <xacro:if value="${selected_configuration not in metadata['configurations']}">
     <xacro:property name="_invalid_argument" value="${xacro.fatal('Unknown rover configuration')}" lazy_eval="false" />
   </xacro:if>

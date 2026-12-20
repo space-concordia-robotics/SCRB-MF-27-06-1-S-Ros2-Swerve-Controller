@@ -6,6 +6,10 @@
       type: joint_state_broadcaster/JointStateBroadcaster
     diff_drive_base_controller:
       type: diff_drive_controller/DiffDriveController
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+    swerve_controller:
+      type: swerve_controller/SwerveController
 /**/joint_state_broadcaster:
   ros__parameters:
     state_interfaces:

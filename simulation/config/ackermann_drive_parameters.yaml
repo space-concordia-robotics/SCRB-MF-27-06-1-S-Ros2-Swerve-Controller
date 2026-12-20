@@ -1,0 +1,64 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 50 # Hz 
+
+    ackermann_steering_controller:
+      type: ackermann_steering_controller/AckermannSteeringController
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+      
+ackermann_steering_controller:
+  ros__parameters:
+
+    traction_joints_names: [back_right_wheel_joint, back_left_wheel_joint]
+    steering_joints_names: [front_right_steering_joint, front_left_steering_joint]
+
+    wheelbase: 1.6
+    traction_wheels_radius: 0.155161888768
+    traction_wheel_separation: 1.02976
+    steering_wheel_separation: 1.02976
+    traction_track_width: 1.02976
+    cmd_vel_timeout: 0.6
+
+    front_steering: true
+    open_loop: false
+    position_feedback: true # read wheel positions from encoders and use them to compute odometry
+    reduce_wheel_speed_until_steering_angle_reached: true # reduce wheel speed until steering angle is reached to avoid slipping
+
+    odom_frame_id: "odom"
+    odom_base_frame_id: "base_link"
+    enable_odom_tf: true # false if we will use EKF to publish odom tf instead of the controller. Set to false once we test on the robot with IMU and encoders
+    velocity_rolling_window_size: 10
+    pose_covariance_diagonal: [0.0001, 0.001, 0.001, 0.0001, 0.0001, 0.0001]      # uncertainty of odometry pose 
+    twist_covariance_diagonal: [0.0001, 0.001, 0.001, 0.0001, 0.0001, 0.0001]     # uncertainty of odometry twist
+
+    reference_timeout: 1.0
+    use_stamped_vel: true         # Twist Stamped is used by default for Ro2 Jazzy
+
+    steering:
+      max_velocity: 0.9425
+      min_angle: -1.57
+      max_angle: 1.57
+
+      # Velocity, acceleration, and jerk limits
+    linear:
+      x:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 1.0          # m/s
+        min_velocity: -1.0         # m/s
+        max_acceleration: 1.0      # m/s^2
+        min_acceleration: -1.0     # m/s^2
+        min_deceleration: -1.0     # m/s^2
+
+
+    angular:
+      z:
+        has_velocity_limits: true
+        has_acceleration_limits: true
+        has_jerk_limits: false
+        max_velocity: 2.0          # rad/s
+        min_velocity: -2.0         # rad/s
+        max_acceleration: 2.0      # rad/s^2
+        min_acceleration: -2.0     # rad/s^2

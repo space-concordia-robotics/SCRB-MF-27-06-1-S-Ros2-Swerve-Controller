@@ -112,3 +112,6 @@ run the built-in teleop twsit keyboard
 
 ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true -r cmd_vel:=/diff_drive_base_controller/cmd_vel 
 
+for ackermann drive:
+
+ros2 run teleop_twist_keyboard teleop_twist_keyboard --ros-args -p stamped:=true -p use_sim_time:=true -r cmd_vel:=/diff_drive_base_controller/reference

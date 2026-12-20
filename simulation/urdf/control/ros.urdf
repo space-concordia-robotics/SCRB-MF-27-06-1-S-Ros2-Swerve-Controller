@@ -14,6 +14,70 @@
   </xacro:macro>
   <!-- Canonical joint declarations. Hardware settings come from metadata.yaml; physical values come from the master header. -->
   <xacro:if value="${selected_mode != 'preview'}">
+    <xacro:if value="${selected_mode == 'simulation'}">
+      <ros2_control name="${metadata['hardware']['wheels']['system_name']}" type="system">
+        <hardware>
+          <plugin>${metadata['hardware']['wheels']['simulation_plugin']}</plugin>
+        </hardware>
+        <joint name="front_left_wheel_joint">
+          <command_interface name="${metadata['hardware']['wheels']['command_interface']}">
+            <param name="min">${metadata['hardware']['wheels']['command_min']}</param>
+            <param name="max">${metadata['hardware']['wheels']['command_max']}</param>
+          </command_interface>
+          <xacro:processor_state_interfaces names="${metadata['hardware']['wheels']['state_interfaces']}" />
+        </joint>
+        <joint name="front_right_wheel_joint">
+          <command_interface name="${metadata['hardware']['wheels']['command_interface']}">
+            <param name="min">${metadata['hardware']['wheels']['command_min']}</param>
+            <param name="max">${metadata['hardware']['wheels']['command_max']}</param>
+          </command_interface>
+          <xacro:processor_state_interfaces names="${metadata['hardware']['wheels']['state_interfaces']}" />
+        </joint>
+        <joint name="back_left_wheel_joint">
+          <command_interface name="${metadata['hardware']['wheels']['command_interface']}">
+            <param name="min">${metadata['hardware']['wheels']['command_min']}</param>
+            <param name="max">${metadata['hardware']['wheels']['command_max']}</param>
+          </command_interface>
+          <xacro:processor_state_interfaces names="${metadata['hardware']['wheels']['state_interfaces']}" />
+        </joint>
+        <joint name="back_right_wheel_joint">
+          <command_interface name="${metadata['hardware']['wheels']['command_interface']}">
+            <param name="min">${metadata['hardware']['wheels']['command_min']}</param>
+            <param name="max">${metadata['hardware']['wheels']['command_max']}</param>
+          </command_interface>
+          <xacro:processor_state_interfaces names="${metadata['hardware']['wheels']['state_interfaces']}" />
+        </joint>
+        <xacro:if value="${controller_type == 'swerve_controller'}">
+          <joint name="front_left_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+          <joint name="front_right_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+          <joint name="back_left_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+          <joint name="back_right_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+        </xacro:if>
+        <xacro:if value="${controller_type == 'ackermann_drive'}">
+          <joint name="front_left_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+          <joint name="front_right_steering_joint">
+            <command_interface name="${metadata['hardware']['steering']['command_interface']}" />
+            <xacro:processor_state_interfaces names="${metadata['hardware']['steering']['state_interfaces']}" />
+          </joint>
+        </xacro:if>
+      </ros2_control>
+    </xacro:if>
+    <xacro:unless value="${selected_mode == 'simulation'}">
     <xacro:if value="${selected_mode == 'production' and (not metadata['hardware']['wheels']['production_plugin'] or None in metadata['hardware']['wheels']['can_ids'].values())}">
       <xacro:property name="_unconfigured_wheels" lazy_eval="false" value="${xacro.fatal('Production wheels needs a compatible hardware plugin and confirmed CAN IDs in metadata.yaml')}" />
     </xacro:if>
@@ -76,7 +140,6 @@
     <xacro:if value="${selected_mode == 'production' and (not metadata['hardware']['steering']['production_plugin'] or None in metadata['hardware']['steering']['can_ids'].values())}">
       <xacro:property name="_unconfigured_steering" lazy_eval="false" value="${xacro.fatal('Production steering needs a compatible hardware plugin and confirmed CAN IDs in metadata.yaml')}" />
     </xacro:if>
-    <xacro:unless value="${selected_mode == 'simulation'}">
     <ros2_control name="${metadata['hardware']['steering']['system_name']}" type="system">
       <hardware>
         <xacro:if value="${selected_mode == 'production'}">
